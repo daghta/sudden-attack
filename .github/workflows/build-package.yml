@@ -590,6 +590,9 @@ jobs:
           }
           Set-Content -Path 'databases\schema.sql' -Value (($out -join "`r`n")) -NoNewline -Encoding utf8
           Remove-Item 'schema.raw.sql' -Force
+          Copy-Item 'clan-src\clan3.sql' 'databases\clan3.sql' -Force
+          Copy-Item 'clan-src\seed-admin.sql' 'databases\seed-admin.sql' -Force
+          Write-Host ('clan3.sql bytes=' + (Get-Item 'databases\clan3.sql').Length + ' seed-admin.sql bytes=' + (Get-Item 'databases\seed-admin.sql').Length)
           Write-Host ('schema.sql bytes=' + (Get-Item 'databases\schema.sql').Length)
 
       - name: Verify the database scripts on SQL Server
